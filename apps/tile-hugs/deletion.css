@@ -1,0 +1,12 @@
+.deletion-buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.deletion-buttons button {
+    padding: 0.65rem 1rem;
+    border-radius: 0.55rem;
+    border: 1px solid currentColor;
+    color: inherit;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+}
+.deletion-buttons button:disabled { opacity: 0.5; cursor: default; }
+#confirm-deletion { color: #a13926; }

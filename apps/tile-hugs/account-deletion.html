@@ -8,13 +8,30 @@
   <link rel="alternate" hreflang="en" href="https://misoclub.pro/apps/tile-hugs/account-deletion-en.html">
   <link rel="stylesheet" href="../../css/style.css">
   <link rel="icon" href="icon.png" type="image/png">
+  <link rel="stylesheet" href="deletion.css">
+  <script type="module" src="account-deletion.js"></script>
 </head>
 <body>
   <main class="page">
     <p><a href="./">Tile Hugs</a> · <a href="../">misoclub</a></p>
     <h1>アカウントとデータの削除</h1>
     <p><a href="account-deletion-en.html" lang="en">English</a></p>
-<p><a href="mailto:misoclubsupport@gmail.com?subject=Tile%20Hugs%20-%20Account%20deletion">Tile Hugsのアカウント削除を申し込む</a></p>
+<p id="deletion-status" role="status">アカウントを連携した方法を選んでください。</p>
+    <p class="deletion-buttons">
+      <button type="button" data-provider="google.com">Googleで確認</button>
+      <button type="button" data-provider="apple.com">Appleで確認</button>
+    </p>
+    <section id="deletion-confirmation" hidden>
+      <h2 id="verified-account"></h2>
+      <p>削除したデータは復元できません。</p>
+      <p class="deletion-buttons">
+        <button type="button" id="confirm-deletion">アカウントとクラウドセーブを削除</button>
+        <button type="button" id="cancel-deletion">キャンセル</button>
+      </p>
+    </section>
+    <p id="apple-instructions" hidden><a href="https://account.apple.com/">Appleアカウントの連携アプリ設定</a></p>
+    <h2>自動で手続きできない場合</h2>
+    <p><a href="mailto:misoclubsupport@gmail.com?subject=Tile%20Hugs%20-%20Account%20deletion">Tile Hugsのアカウント削除を申し込む</a></p>
 <p>メールに、連携方法（GoogleまたはApple）と、連携に使ったメールアドレス（分かる場合）を記載してください。本人確認のため返信することがあります。パスワードや認証コードは送らないでください。</p>
 <p>確認後、Tile Hugsのアカウント情報とクラウドに保存した進行データを削除します。削除したクラウドデータの復元はできません。返金対応や法令上必要な記録を保管する場合があります。GoogleまたはAppleのアカウント本体とストアの購入履歴には、それぞれのサービスの手続きが適用されます。</p>
 <p>端末内のデータを消すには、iOSでは「Appを削除」を選択してください。Androidでは設定のアプリ画面でTile Hugsのストレージを消去してください。</p>

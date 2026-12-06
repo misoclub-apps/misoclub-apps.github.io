@@ -8,13 +8,30 @@
   <link rel="alternate" hreflang="ja" href="https://misoclub.pro/apps/tile-hugs/account-deletion.html">
   <link rel="stylesheet" href="../../css/style.css">
   <link rel="icon" href="icon.png" type="image/png">
+  <link rel="stylesheet" href="deletion.css">
+  <script type="module" src="account-deletion.js"></script>
 </head>
 <body>
   <main class="page">
     <p><a href="./">Tile Hugs</a> · <a href="../">misoclub</a></p>
     <h1>Account and data deletion</h1>
     <p><a href="account-deletion.html" lang="ja">日本語</a></p>
-<p><a href="mailto:misoclubsupport@gmail.com?subject=Tile%20Hugs%20-%20Account%20deletion">Request deletion of your Tile Hugs account</a></p>
+<p id="deletion-status" role="status">Choose the method you used to link your Tile Hugs account.</p>
+    <p class="deletion-buttons">
+      <button type="button" data-provider="google.com">Verify with Google</button>
+      <button type="button" data-provider="apple.com">Verify with Apple</button>
+    </p>
+    <section id="deletion-confirmation" hidden>
+      <h2 id="verified-account"></h2>
+      <p>Deleted data cannot be restored.</p>
+      <p class="deletion-buttons">
+        <button type="button" id="confirm-deletion">Delete account and cloud save</button>
+        <button type="button" id="cancel-deletion">Cancel</button>
+      </p>
+    </section>
+    <p id="apple-instructions" hidden><a href="https://account.apple.com/">Apple Account sign-in settings</a></p>
+    <h2>If you need help deleting an account</h2>
+    <p><a href="mailto:misoclubsupport@gmail.com?subject=Tile%20Hugs%20-%20Account%20deletion">Request deletion of your Tile Hugs account</a></p>
 <p>Include the sign-in provider (Google or Apple) and your linked email address if you know it. We may reply to verify ownership. Keep your password and verification codes private.</p>
 <p>After verification, we delete your Tile Hugs account information and saved cloud progress. Deleted cloud progress cannot be restored. We may retain records needed for refunds or legal obligations. Your Google or Apple account and store purchase history are managed separately by those providers.</p>
 <p>To clear local game data, select Delete App on iOS or clear the app’s storage in Android settings.</p>
