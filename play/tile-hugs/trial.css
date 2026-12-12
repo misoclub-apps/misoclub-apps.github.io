@@ -30,7 +30,16 @@
   font-size: 14px; background: none; border: 0; box-shadow: none; text-decoration: underline;
   text-underline-offset: 4px; margin-bottom: 0; min-height: 42px;
 }
-.trial #list { padding: 12px 0; border-block: 1px solid #d9b57b; margin-bottom: 10px; font-size: 15px; }
+.trial #list { padding: 0; line-height: 1.4; }
+.trial #stores > a {
+  background: none; color: var(--pine); text-shadow: none; box-shadow: none; border: 0;
+  text-decoration: underline; text-underline-offset: 4px; font-size: 14px; min-height: 40px; margin: 0;
+}
+@media (max-height: 620px) {
+  .trial #stores { padding: 14px 20px; }
+  .trial #stores .logo { width: 110px; margin-bottom: 6px; }
+  .trial #stores > p { margin-bottom: 6px; font-size: 14px; }
+}
 .trial #bear img { width: min(132px, 21vh); }
 @media (min-width: 761px) and (min-aspect-ratio: 4/5) {
   .trial main { grid-template-rows: 1.5fr 1fr; }

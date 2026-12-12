@@ -1,10 +1,5 @@
 'use strict';
 
-// Only add listings here once they are publicly available.
-const stores = [
-  { name: 'App Store', url: null },
-  { name: 'Google Play', url: null },
-];
 const $ = selector => document.querySelector(selector);
 let player;
 let stage;
@@ -35,17 +30,16 @@ setInterval(() => {
     if (blinkFrame.complete && blinkFrame.naturalWidth) react('blink', 140);
   }
 }, 4500);
-for (const { name, url } of stores) {
-  const item = document.createElement(url ? 'a' : 'p');
-  if (url) {
-    item.href = url;
-    item.rel = 'noreferrer';
-    item.textContent = name + ' で見る';
-  } else {
-    item.textContent = name + '　公開準備中';
-  }
-  $('#list').append(item);
+
+// Restart the idle delay when the board is visible again, including after Esc.
+function syncHintPause() {
+  const paused = document.hidden || !!$('dialog[open]');
+  player?.SendMessage('Challenge', 'PauseHints', Number(paused));
 }
+const dialogs = new MutationObserver(syncHintPause);
+for (const dialog of document.querySelectorAll('dialog')) dialogs.observe(dialog, { attributeFilter: ['open'] });
+document.addEventListener('visibilitychange', syncHintPause);
+
 $('#sound').onclick = () => {
   sound = !sound;
   $('#sound').setAttribute('aria-pressed', String(sound));
@@ -140,9 +134,9 @@ async function openRound() {
   if (!player) {
     $('#game').addEventListener('webglcontextlost', fail);
     player = await createUnityInstance($('#game'), {
-      dataUrl: 'Build/game.data?v=3',
-      frameworkUrl: 'Build/game.framework.js?v=2',
-      codeUrl: 'Build/game.wasm?v=3',
+      dataUrl: 'Build/game.data?v=4',
+      frameworkUrl: 'Build/game.framework.js?v=4',
+      codeUrl: 'Build/game.wasm?v=4',
       companyName: 'Misoclub',
       productName: 'Tile Hugs',
       productVersion: '1.0',
@@ -156,6 +150,7 @@ async function openRound() {
   }, 15000);
   await new Promise(requestAnimationFrame);
   player.SendMessage('Challenge', trial ? 'OpenTrial' : 'Open', JSON.stringify(deal));
+  syncHintPause();
   if (!sound) player.SendMessage('Challenge', 'Sound', 0);
 }
 

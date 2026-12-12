@@ -27,10 +27,10 @@
   <base href="/play/tile-hugs/">
   <link rel="icon" href="art/logo.png">
   <link rel="stylesheet" href="style.css?v=3">
-  <script defer src="Build/game.loader.js?v=3"></script>
+  <script defer src="Build/game.loader.js?v=4"></script>
   <script defer src="guide.js?v=1"></script>
-  <link rel="stylesheet" href="trial.css?v=1">
-  <script defer id="trial-script" data-keys="f350f4452a9ada8f652285ee603c725c,514b31aa62209593bea593e84706899f,b0cafd06d660788d145adb4f4a3e6a97" src="trial.js?v=1"></script>
+  <link rel="stylesheet" href="trial.css?v=2">
+  <script defer id="trial-script" data-keys="f350f4452a9ada8f652285ee603c725c,514b31aa62209593bea593e84706899f,346112e4a64840f893c878dfb06245c7" src="trial.js?v=1"></script>
 </head>
 <body data-state="loading">
   <main>
@@ -108,6 +108,7 @@
         <div class="example" role="img" aria-label="左右のイチゴを結ぶには赤い点線のように3回曲がる必要があるため消せません。"></div>
         <p>赤い点線は<strong>3回曲がる</strong>ので、このイチゴはまだ消せません。先に右上のクロワッサンを消すと、上の外側を回ってつながります。</p>
         <p>赤く揺れたら、1枚目は選んだままです。違う絵を押すと、その牌から選び直せます。</p>
+        <p>迷ったら少し待ってみましょう。<strong>絵が一緒に揺れる2枚</strong>は、今消せるペアです。</p>
       </section>
       <section class="lesson" id="covers" data-special hidden>
         <h3>「？」の絵を見つけよう</h3>
@@ -172,9 +173,12 @@
   <dialog id="stores" aria-labelledby="more">
     <img class="logo" src="art/logo.png" alt="Tile Hugs">
     <h2 id="more">アプリでもっと遊ぶ</h2>
-    <div id="list"></div>
+    <div id="list">
+      <a href="https://apps.apple.com/app/id6842958963" target="_blank" rel="noopener noreferrer">App Store で見る ↗</a>
+      <a href="https://play.google.com/store/apps/details?id=com.misoclub.tilehugs" target="_blank" rel="noopener noreferrer">Google Play で見る ↗</a>
+    </div>
     <form method="dialog"><button>閉じる</button></form>
   </dialog>
-  <script defer src="app.js?v=4" onerror="document.querySelector('#loading p').textContent='読み込めませんでした。再読み込みしてください。'; document.querySelector('#reload').hidden=false; document.querySelector('#reload').onclick=()=>location.reload()"></script>
+  <script defer src="app.js?v=5" onerror="document.querySelector('#loading p').textContent='読み込めませんでした。再読み込みしてください。'; document.querySelector('#reload').hidden=false; document.querySelector('#reload').onclick=()=>location.reload()"></script>
 </body>
 </html>
