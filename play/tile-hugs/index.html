@@ -26,8 +26,9 @@
   <meta name="twitter:image:alt" content="パン屋の店先に立つクマと、Tile Hugsの看板の下に並ぶ2枚のイチゴの牌">
   <base href="/play/tile-hugs/">
   <link rel="icon" href="art/logo.png">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <script defer src="Build/game.loader.js?v=2"></script>
+  <script defer src="guide.js?v=1"></script>
 </head>
 <body data-state="loading">
   <main>
@@ -52,7 +53,7 @@
 
     <aside>
       <img id="mascot" src="art/idle.png" alt="">
-      <p>同じ絵を2枚つなごう！<br>曲がれるのは2回まで。</p>
+      <p>同じ絵を2枚選ぼう！<br>線は自動でつながるよ。</p>
     </aside>
     <nav aria-label="プレイメニュー">
       <button id="restart" disabled>
@@ -66,18 +67,89 @@
   </main>
 
   <dialog id="rules" aria-labelledby="how">
-    <h2 id="how">遊び方</h2>
-    <p>同じ絵の牌を2枚選んで消しましょう。すべて消せたらクリアです。</p>
-    <p>空いているマスを通って、直角に2回まで曲がれます。盤面の外側も通れます。</p>
-    <p id="covers" hidden><strong>？</strong> の上下左右のどこかが空くと、隠れた絵が見えます。</p>
-    <p id="locks" hidden><strong>A</strong> などの文字があるマスに線を通すと、同じ文字の箱が2つ開きます。</p>
-    <p id="crates" hidden>木箱は動かせません。木箱をよけて、絵のある牌をすべて消しましょう。</p>
-    <p id="doors" hidden>扉に線を通せるのは1回だけです。閉まったら別の道を探しましょう。</p>
-    <p id="mice" hidden>ネズミがいる穴は通れません。チーズに線を通すと、ネズミが別の穴に移ります。</p>
-    <form method="dialog">
-      <button type="button" id="sound" aria-pressed="true">効果音 オン</button>
-      <button class="green">閉じる</button>
-    </form>
+    <div class="guide-head">
+      <h2 id="how"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>遊び方</h2>
+      <button id="sound" aria-pressed="true">効果音 オン</button>
+      <button id="guide-close" aria-label="閉じる" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="guide-body">
+      <section class="lesson" id="practice">
+        <h3>同じ絵を2枚タップ</h3>
+        <div class="example" role="group" aria-label="練習用の4枚">
+          <div class="practice-row">
+            <button data-pair="strawberry" aria-label="イチゴ 1枚目"></button>
+            <button data-pair="strawberry" aria-label="イチゴ 2枚目"></button>
+            <button data-pair="croissant" aria-label="クロワッサン 1枚目"></button>
+            <button data-pair="croissant" aria-label="クロワッサン 2枚目"></button>
+            <button id="practice-retry" hidden>もう一度練習する</button>
+          </div>
+          <output id="practice-hint"></output>
+        </div>
+        <p>同じ絵のタイル（牌）を1枚ずつ選びます。線でつながると2枚で1組が消えます。<strong>残り0組</strong>でクリア！</p>
+        <p>パソコンではクリックします。選んだ牌をもう一度押すと、選択を取り消せます。</p>
+        <button id="guide-skip" hidden>この面のしかけを見る ›</button>
+      </section>
+      <section class="lesson" id="turns" hidden>
+        <h3>曲がれるのは2回まで</h3>
+        <div class="example" role="img" aria-label="まっすぐ、L字に1回、階段状に2回曲がる線。どれも消せる例です。"></div>
+        <p>線は空いたマスを<strong>縦か横</strong>に進みます。黄色い丸は直角に曲がる場所です。曲がる場所が0〜2か所なら消せます。</p>
+        <p>線は自動で引かれます。指でなぞる必要はありません。斜めに進んだり、ほかの牌を飛び越えたりはできません。</p>
+      </section>
+      <section class="lesson" id="outside" hidden>
+        <h3>外側も通れるよ</h3>
+        <div class="example" role="img" aria-label="両端のイチゴを上、右、下の順に外側を回ってつなぐ例"></div>
+        <p>イチゴの間にほかの牌があっても、上に出て、右に進み、下に戻れば<strong>曲がるのは2回</strong>。この2枚は消せます。</p>
+        <p>上・下・左・右、どの端も使えます。行き詰まったら、端に同じ絵が並んでいないか探してみましょう。</p>
+      </section>
+      <section class="lesson" id="blocked" hidden>
+        <h3>同じ絵でも消せないとき</h3>
+        <div class="example" role="img" aria-label="左右のイチゴを結ぶには赤い点線のように3回曲がる必要があるため消せません。"></div>
+        <p>赤い点線は<strong>3回曲がる</strong>ので、このイチゴはまだ消せません。先に右上のクロワッサンを消すと、上の外側を回ってつながります。</p>
+        <p>赤く揺れたら、1枚目は選んだままです。違う絵を押すと、その牌から選び直せます。</p>
+      </section>
+      <section class="lesson" id="covers" data-special hidden>
+        <h3>「？」の絵を見つけよう</h3>
+        <div class="example" role="img" aria-label="隣のクロワッサンを消すと、中央のはてなからリンゴが現れます。"></div>
+        <p>「？」のままでは選べません。隣の牌を消して、<strong>上下左右のどこか1マス</strong>を空けると絵が見えます。斜めのマスだけでは開きません。</p>
+        <p>絵が見えたら、同じ絵の相手を探して消しましょう。</p>
+      </section>
+      <section class="lesson" id="locks" data-special hidden>
+        <h3>文字を通って箱を開けよう</h3>
+        <div class="example" role="img" aria-label="2枚のイチゴをつなぐ線がAを通り、Aの箱2つからブドウが現れます。"></div>
+        <p>文字のマスをはさむペアを探しましょう。たとえば線が「A」を通ると、<strong>同じ文字の箱</strong>が2つとも開きます。</p>
+        <p>箱や文字を直接押す必要はありません。中から出た牌も消しましょう。「？」が出たら、隣を空けてください。</p>
+      </section>
+      <section class="lesson" id="crates" data-special hidden>
+        <h3>木箱はよけて通ろう</h3>
+        <div class="example" role="img" aria-label="中央の木箱をよけて、空いたマスで2回曲がってイチゴをつなぎます。"></div>
+        <p>木箱は動かせず、線も通せません。木箱の周りに空きマスを作って、<strong>2回以内</strong>の曲がり方でつなぎましょう。</p>
+        <p>木箱は消さなくて大丈夫。絵のある牌を全部消せばクリアです。</p>
+      </section>
+      <section class="lesson" id="doors" data-special hidden>
+        <h3>扉を通れるのは1回だけ</h3>
+        <div class="example" role="img" aria-label="開いた扉を通ってペアを消すと、その扉は閉まります。"></div>
+        <p>開いている扉は、空きマスと同じように線を通せます。ペアを消したときに線が通った扉は<strong>閉まって通れなくなります</strong>。</p>
+        <p>同じ扉を使いたいペアが2組あったら、ほかに道がないほうを先に消してみましょう。</p>
+      </section>
+      <section class="lesson" id="mice" data-special hidden>
+        <h3>チーズでネズミを動かそう</h3>
+        <div class="example" role="img" aria-label="チーズに線を通すとネズミは別の穴に移り、さっきの穴が空きます。"></div>
+        <p>空っぽの穴は通れますが、ネズミのいる穴は通れません。<strong>チーズを通る線</strong>でペアを消すと、ネズミが移動します。</p>
+        <p>通れる穴と通れない穴が入れ替わります。さっきまでネズミがいた穴を使ってみましょう。</p>
+      </section>
+      <section class="lesson" id="finish" hidden>
+        <h3>手詰まりになったら</h3>
+        <div class="example"><span>消す順番を<br>変えてみよう！</span></div>
+        <p>牌が残っているのに、消せるペアが1組もない状態が「手詰まり」です。<strong>「同じ面に再挑戦」</strong>で最初の配置に戻れます。</p>
+        <p>同じ絵が4枚あるときは、別の2枚から消してみましょう。途中でも「やり直す」で最初から遊べます。</p>
+      </section>
+    </div>
+    <div class="guide-nav">
+      <button id="guide-prev">‹ 前へ</button>
+      <span id="guide-count"></span>
+      <button class="green" id="guide-next">次へ ›</button>
+    </div>
+    <span id="guide-status" role="status"></span>
   </dialog>
 
   <dialog id="confirm" aria-labelledby="again">
@@ -101,6 +173,6 @@
     <div id="list"></div>
     <form method="dialog"><button>閉じる</button></form>
   </dialog>
-  <script defer src="app.js?v=2" onerror="document.querySelector('#loading p').textContent='読み込めませんでした。再読み込みしてください。'; document.querySelector('#reload').hidden=false; document.querySelector('#reload').onclick=()=>location.reload()"></script>
+  <script defer src="app.js?v=3" onerror="document.querySelector('#loading p').textContent='読み込めませんでした。再読み込みしてください。'; document.querySelector('#reload').hidden=false; document.querySelector('#reload').onclick=()=>location.reload()"></script>
 </body>
 </html>

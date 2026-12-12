@@ -44,7 +44,6 @@ for (const { name, url } of stores) {
   }
   $('#list').append(item);
 }
-$('#help').onclick = () => $('#rules').showModal();
 $('#sound').onclick = () => {
   sound = !sound;
   $('#sound').setAttribute('aria-pressed', String(sound));
@@ -119,12 +118,7 @@ async function openChallenge() {
   const deal = await response.json();
   stage = deal.stage;
   $('#stage').textContent = stage;
-  $('#covers').hidden = !deal.covers.length;
-  $('#locks').hidden = !deal.locks.length;
-  const lanes = deal.passages || [];
-  $('#crates')?.toggleAttribute('hidden', !deal.tiles.includes(-2));
-  $('#doors')?.toggleAttribute('hidden', !lanes.some(lane => lane.kind === 0));
-  $('#mice')?.toggleAttribute('hidden', !lanes.some(lane => lane.kind !== 0));
+  if (typeof configureGuide === 'function') configureGuide(deal);
   document.title = 'Tile Hugs｜' + stage + '面';
   $('#game').addEventListener('webglcontextlost', fail);
   player = await createUnityInstance($('#game'), {

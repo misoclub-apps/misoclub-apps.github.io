@@ -128,8 +128,6 @@ body[data-state="clear"] #bear [data-clap="4"] { animation-name: clap-hold; }
 @keyframes clap-hold { 0% { opacity: 0; } 50% { opacity: 1; } }
 dialog button, a { margin: 6px auto; width: 100%; }
 #stores .logo { width: 156px; margin-bottom: 16px; }
-#rules p { text-align: left; margin: 12px auto; font-weight: 600; }
-#rules strong { display: inline-block; background: var(--pine); color: white; width: 1.6em; text-align: center; border-radius: 4px; }
 #list { padding-bottom: 12px; line-height: 2; color: var(--pine); }
 form { gap: 8px; }
 
@@ -149,9 +147,9 @@ form { gap: 8px; }
   h1 b { font-size: 30px; }
   .score p { font-size: 12px; }
   .score p b { font-size: 21px; }
-  #help { width: 40px; min-height: 40px; padding: 0; }
-  #help b { font-size: 22px; }
-  #help span, aside { display: none; }
+  #help { min-width: 44px; min-height: 44px; padding: 0 10px; gap: 3px; font-size: 12px; }
+  #help b { font-size: 17px; }
+  aside { display: none; }
   #tray {
     grid-area: 2 / 1;
     width: min(100% - 18px, (var(--view) - 150px - var(--safe)) * .62945);
@@ -161,6 +159,13 @@ form { gap: 8px; }
   nav { flex-direction: row; width: 94%; gap: 10px; }
   nav button { min-height: 46px; font-size: 16px; padding: 6px; }
 }
+@media (max-width: 375px) {
+  header .logo { width: 19vw; }
+  h1 b { font-size: 24px; }
+  .score { gap: 7px; }
+  .score p b { font-size: 17px; }
+  #help { padding: 0 7px; }
+}
 @media (min-width: 761px) and (max-height: 630px) {
   main { gap: 10px 32px; }
   .logo { width: 25vh; }
@@ -168,4 +173,85 @@ form { gap: 8px; }
   aside img { width: 64px; }
   h1 b { font-size: 36px; }
   nav button { min-height: 42px; }
+}
+
+/* The title and navigation stay visible when the lesson needs to scroll. */
+#rules {
+  width: min(440px, 100% - 24px);
+  max-width: none;
+  max-height: calc(var(--view) - 32px);
+  max-height: calc(var(--view) - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  padding: 0 clamp(16px, 5vw, 24px);
+  overflow: hidden;
+}
+#rules[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+#rules button { margin: 0; width: auto; -webkit-tap-highlight-color: transparent; }
+.guide-head, .guide-nav, #how { display: flex; align-items: center; }
+.guide-head, .guide-nav { gap: 10px; padding: 12px 0; }
+.guide-head { border-bottom: 1px solid #dab782; }
+#how { margin: 0 auto 0 0; gap: 6px; font-size: 17px; color: var(--pine); }
+#how svg { stroke-width: 2; }
+#rules #sound, #rules #guide-close, #rules #guide-skip {
+  min-height: 42px; border: 0; box-shadow: none; background: none; color: var(--pine);
+}
+#rules #sound { font-size: 13px; padding: 4px; text-decoration: underline; text-underline-offset: 4px; }
+#rules #guide-close { width: 42px; padding: 0; background: #f9dfa8; color: var(--ink); }
+#guide-close svg { width: 24px; }
+#rules #guide-skip { padding: 4px; margin-top: 6px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.guide-body { height: clamp(414px, 106vw, 446px); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 0 3px; }
+.lesson { padding: 15px 0; }
+.lesson h3 { font-size: clamp(18px, 5.35vw, 23px); margin: 0 0 14px; line-height: 1.4; }
+.lesson p { text-align: left; margin: 12px auto 0; font-size: clamp(14px, 3.95vw, 16px); line-height: 1.66; font-weight: 600; }
+.lesson strong { color: #106045; font-weight: 900; }
+.example {
+  display: grid; place-items: center; position: relative; isolation: isolate;
+  width: 100%; aspect-ratio: 336 / 144; border-radius: 16px; color: white;
+  background: radial-gradient(ellipse at 50% 43%, #237c6b, #105144);
+  box-shadow: inset 0 2px 5px #08281799, 0 2px 0 #cf9b54;
+}
+.example::before { content: ""; z-index: -1; position: absolute; inset: 5px; border: 1px dashed #fff5c049; border-radius: 12px; }
+.example svg { display: block; width: 100%; stroke: none; font-weight: 800; }
+.guide-nav { border-top: 1px solid #dab782; justify-content: space-between; padding-bottom: 18px; }
+.guide-nav button { flex: 1; max-width: 128px; }
+#guide-count { min-width: 60px; font: 800 15px/1.4 system-ui, sans-serif; color: var(--pine); font-variant-numeric: tabular-nums; }
+#guide-status { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+#practice .example { padding: 14px 4% 10px; min-height: 120px; }
+.practice-row { display: flex; gap: 3%; justify-content: center; align-items: center; width: 100%; position: relative; }
+#rules [data-pair] {
+  flex: 0 0 20%; min-height: 0; padding: 0; aspect-ratio: 1 / 1.16; border: 0; border-radius: 10%;
+  background: var(--fruit) center 37% / 82% 72% no-repeat, url(art/guide-base.png) center / 100% 100% no-repeat;
+  box-shadow: 0 3px 2px #061d1866;
+}
+[data-pair="strawberry"] { --fruit: url(art/guide-strawberry.png); }
+[data-pair="croissant"] { --fruit: url(art/guide-croissant.png); }
+#rules [data-pair][aria-pressed="true"] { transform: translateY(-5px); box-shadow: 0 0 0 3px #84ffe0, 0 5px 10px #00342e; }
+#rules [data-pair]:disabled { opacity: 0; pointer-events: none; }
+#practice-retry { position: absolute; font-size: 15px; }
+#practice-hint { font-size: clamp(12px, 3.5vw, 15px); color: #fff3cf; }
+#finish .example { grid-template-columns: 38% 1fr; padding-right: 7%; }
+#finish .example::after { content: ""; grid-area: 1 / 1; width: 100%; height: 90%; background: url(art/idle.png) center / contain no-repeat; }
+#finish .example span { grid-area: 1 / 2; background: var(--cream); color: var(--ink); padding: 10px 14px; border-radius: 16px; font-size: clamp(14px, 4vw, 19px); }
+@media (prefers-reduced-motion: no-preference) {
+  #rules [data-pair]:disabled { animation: guide-match .28s ease-in forwards; }
+  @keyframes guide-match {
+    0% { opacity: 1; }
+    35% { opacity: 1; transform: scale(1.1); filter: brightness(1.4); }
+    100% { opacity: 0; transform: scale(.3); }
+  }
+}
+@media (max-height: 680px) {
+  .guide-head, .guide-nav { padding: 7px 0 10px; }
+  .guide-body { height: 402px; }
+  .lesson { padding: 9px 0; }
+  .lesson h3 { margin-bottom: 8px; }
+  .lesson p { margin-top: 8px; font-size: 14px; }
+  .example { max-width: 310px; margin: auto; }
+}
+@media (max-height: 460px) and (min-width: 540px) {
+  #rules { width: min(680px, 100% - 36px); }
+  .guide-body { height: 230px; }
+  .lesson { display: flow-root; }
+  .example { float: left; width: 46%; margin: 0 16px 8px 0; }
+  .lesson h3 { text-align: left; font-size: 17px; }
+  #practice-hint { font-size: 12px; }
 }
