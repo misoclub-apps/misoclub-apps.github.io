@@ -2,29 +2,232 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tile Hugs | Tile Hugs | misoclub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tile Hugs（タイルハグス）公式サイト｜ベーカリーカフェのペアパズル</title>
+  <meta name="description" content="同じ絵柄のタイルを2枚ずつつなぐ、ベーカリーカフェのペアパズル「Tile Hugs」。くまの店長と一緒に、まずはブラウザで3面おためし。アプリ版には3,000面以上のパズルが待っています。">
   <link rel="canonical" href="https://misoclub.pro/apps/tile-hugs/">
-
-  <link rel="stylesheet" href="../../css/style.css">
   <link rel="icon" href="icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <meta name="theme-color" content="#fff9eb">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="misoclub">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="Tile Hugs｜ベーカリーカフェのペアパズル">
+  <meta property="og:description" content="同じ絵柄を2枚ずつつなごう。くまの店長がお出迎えするカフェで、ブラウザから3面おためし。">
+  <meta property="og:url" content="https://misoclub.pro/apps/tile-hugs/">
+  <meta property="og:image" content="https://misoclub.pro/play/tile-hugs/art/tile-hugs-og-v1.jpg?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tile Hugs の看板といちごのペア、パン屋の店先に立つくまの店長">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/MochiyPopOne-subset.ttf" as="font" crossorigin>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="tile-hugs.css">
+  <script src="tile-hugs.js" defer></script>
+  <noscript>
+    <style media="(max-width: 899px)">
+      .bar { flex-wrap: wrap }
+      .bar .toggle { display: none }
+      .bar .toggle + #navigation {
+        position: static;
+        display: grid;
+        order: 1;
+        width: 100%;
+        padding: 0;
+        box-shadow: none;
+      }
+    </style>
+  </noscript>
 </head>
-<body>
-  <main class="page">
-    <p><a href="./">Tile Hugs</a> · <a href="../">misoclub</a></p>
-    <h1>Tile Hugs</h1>
-    <img src="icon.png" width="112" height="112" alt="" style="border-radius:24px">
-<p>パンの香りがしそうなカフェで、同じ絵柄を線でつなぐペアパズル。</p>
-<p lang="en">Connect matching tiles in a cozy bakery café.</p>
-<h2>サポート / Support</h2>
-<p><a href="mailto:misoclubsupport@gmail.com?subject=Tile%20Hugs%20Support">misoclubsupport@gmail.com</a></p>
-<p>お問い合わせの際は、端末の機種、OSとアプリのバージョン、困っている内容をお知らせください。</p>
-<p lang="en">Tell us your device model, OS and app version, and what happened.</p>
-<ul>
-  <li><a href="privacy.html">プライバシーポリシー</a> / <a href="privacy-en.html" lang="en">Privacy Policy</a></li>
-  <li><a href="account-deletion.html">アカウントとデータの削除</a> / <a href="account-deletion-en.html" lang="en">Account and data deletion</a></li>
-  <li><a href="tokushoho.html">特定商取引法に基づく表記</a></li>
-</ul>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="definitions">
+    <symbol id="play" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M5 4.6C5 2.7 6.9 1.8 8.6 2.8l12 7.2c1.6 1 1.6 3 0 4l-12 7.2C6.9 22.2 5 21.3 5 19.4Z"/>
+    </symbol>
+    <symbol id="wheat" viewBox="0 0 56 44">
+      <path d="M52 39Q25 33 12 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <path fill="currentColor" d="M14 17Q1 14 2 2Q14 3 14 17M19 22Q12 14 19 4Q27 13 19 22M27 29Q21 18 30 11Q35 22 27 29M38 35Q32 24 42 18Q45 30 38 35M19 24Q8 27 2 18Q12 14 19 24M28 31Q19 39 10 30Q20 24 28 31M40 36Q33 46 21 39Q29 32 40 36"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+    </symbol>
+  </svg>
+  <header class="header">
+    <div class="bar">
+      <a class="brand" href="#top" aria-label="Tile Hugs トップ">
+        <img src="icon.png" alt="" width="48" height="48">Tile Hugs
+      </a>
+      <button type="button" class="toggle" aria-label="メニュー" aria-expanded="false" aria-controls="navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="navigation" aria-label="メインメニュー">
+        <a href="#howto">遊び方</a>
+        <a href="#screens">ゲーム画面</a>
+        <a href="#faq">よくある質問</a>
+        <a href="#support">サポート</a>
+      </nav>
+      <a href="#download" class="btn download-link">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>ダウンロード
+      </a>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-label="Tile Hugs">
+      <picture>
+        <source media="(max-width: 699px)" srcset="img/cafe-mobile.webp" width="941" height="1672">
+        <img class="scene" src="img/cafe.webp" alt="焼きたてのクロワッサンとカフェラテの横で、くまの店長がいちごのタイルを2枚並べています。" width="1860" height="846" fetchpriority="high">
+      </picture>
+      <div class="welcome">
+        <h1><img src="img/logo.webp" width="874" height="552" alt="Tile Hugs"></h1>
+        <p class="tagline">ベーカリーカフェのペアパズル</p>
+        <a class="btn trial" href="../../play/tile-hugs/trial/">
+          <svg width="23" height="23" aria-hidden="true"><use href="#play"/></svg>
+          ブラウザで3面おためし
+        </a>
+        <div class="stores">
+          <a href="https://apps.apple.com/app/id6842958963"><img src="../../assets/app-store-badge.svg" width="109" height="40" alt="App Storeでダウンロード"></a>
+          <a href="https://play.google.com/store/apps/details?id=com.misoclub.tilehugs"><img src="../../assets/google-play-badge.png" width="270" height="80" alt="Google Playで手に入れよう"></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="howto" class="section">
+      <h2><svg aria-hidden="true"><use href="#wheat"/></svg>遊び方<svg aria-hidden="true"><use href="#wheat"/></svg></h2>
+      <div class="lesson">
+        <div class="instructions">
+          <h3>同じ絵を2枚タップ！</h3>
+          <p>まずは、いちごのペアを探してみよう。</p>
+          <p>縦と横の線でつながると、ペアが消えます。曲がれるのは<strong>2回まで</strong>。空いたマスや盤面の外側も通れます。</p>
+          <p>すべてのタイルを消したらクリアです。</p>
+        </div>
+        <div class="practice">
+          <div class="board" role="group" aria-label="4組の練習パズル">
+            <div class="tiles">
+              <button type="button" disabled data-pair="berry" aria-label="上段1枚目 いちご"></button>
+              <button type="button" disabled data-pair="bread" aria-label="上段2枚目 クロワッサン"></button>
+              <button type="button" disabled data-pair="berry" aria-label="上段3枚目 いちご"></button>
+              <button type="button" disabled data-pair="bread" aria-label="上段4枚目 クロワッサン"></button>
+              <button type="button" disabled data-pair="coffee" aria-label="下段1枚目 コーヒー"></button>
+              <button type="button" disabled data-pair="donut" aria-label="下段2枚目 ドーナツ"></button>
+              <button type="button" disabled data-pair="donut" aria-label="下段3枚目 ドーナツ"></button>
+              <button type="button" disabled data-pair="coffee" aria-label="下段4枚目 コーヒー"></button>
+            </div>
+            <svg class="route" aria-hidden="true"><polyline/></svg>
+            <div class="won" hidden>
+              <img src="img/cheer.webp" alt="" width="360" height="328">
+              <div><p>クリア！</p><button id="reset" class="btn" type="button">もう一度</button></div>
+            </div>
+          </div>
+          <p id="hint" role="status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+      </div>
+      <a class="btn trial" href="../../play/tile-hugs/trial/">
+        <svg width="23" height="23" aria-hidden="true"><use href="#play"/></svg>
+        ブラウザで3面おためし
+      </a>
+      <p class="note">インストール不要・登録なしで遊べます</p>
+    </section>
+
+    <section id="screens" class="section">
+      <h2><svg aria-hidden="true"><use href="#wheat"/></svg>ゲーム画面<svg aria-hidden="true"><use href="#wheat"/></svg></h2>
+      <p class="intro">アプリ版には<strong>3,000面以上</strong>のパズルが登場。<br>ひと組消すたびに、新しい道がひらきます。</p>
+      <div class="gallery">
+        <figure>
+          <a href="img/01-board.webp"><img src="img/01-board.webp" alt="レベル5。果物のタイルが左右に分かれた盤面" width="648" height="1152" loading="lazy"></a>
+          <figcaption>まずは果物のペアから</figcaption>
+        </figure>
+        <figure>
+          <a href="img/02-gimmicks.webp"><img src="img/02-gimmicks.webp" alt="レベル48。鍵のついたケースと伏せてあるタイル" width="648" height="1152" loading="lazy"></a>
+          <figcaption>鍵でケースを開けよう</figcaption>
+        </figure>
+        <figure>
+          <a href="img/03-large.webp"><img src="img/03-large.webp" alt="レベル100。136枚のタイルが並ぶ大きな盤面" width="648" height="1152" loading="lazy"></a>
+          <figcaption>136枚の難問に挑戦</figcaption>
+        </figure>
+        <figure>
+          <a href="img/04-home.webp"><img src="img/04-home.webp" alt="ホーム画面。ベーカリーの前でくまの店長がお出迎え" width="648" height="1152" loading="lazy"></a>
+          <figcaption>ひと息つくならカフェへ</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <h2><svg aria-hidden="true"><use href="#wheat"/></svg>よくある質問<svg aria-hidden="true"><use href="#wheat"/></svg></h2>
+      <div class="questions">
+        <details>
+          <summary>体験版はどこまで遊べますか？</summary>
+          <p>ブラウザで3面遊べます。ペアの見つけ方と盤面の外側を使うつなぎ方を試したら、最後は24組のパズルに挑戦できます。体験版の進み具合はアプリに引き継がれません。</p>
+        </details>
+        <details>
+          <summary>同じ絵なのに消せないのはなぜ？</summary>
+          <p>ほかのタイルや木箱を通り抜けたり、斜めに進んだり、3回以上曲がったりする線ではつながりません。別のペアを先に消して、通り道を作ってみましょう。</p>
+        </details>
+        <details>
+          <summary>「？」のタイルを開くには？</summary>
+          <p>上下左右のどれかで、隣り合うタイルを消すと絵柄が見えます。絵柄がわかったら、同じ絵のタイルとペアにできます。</p>
+        </details>
+        <details>
+          <summary>ペアが見つからないときは？</summary>
+          <p>アプリ版の「ヒント」を使うと、つなげるペアがわかります。「戻す」を使って、ひとつ前の手から考え直すこともできます。</p>
+        </details>
+        <details>
+          <summary>アカウント登録は必要ですか？</summary>
+          <p>ゲストのままで遊べます。別の端末でも続きを遊びたいときは、アプリの設定からアカウントを連携してください。Googleでの連携と、iOSではAppleでの連携が使えます。</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="download" class="section">
+      <div class="app">
+        <img class="baker" src="img/baker.webp" alt="" width="440" height="400" loading="lazy">
+        <div>
+          <h2>アプリをダウンロード</h2>
+          <p>Tile Hugs（タイルハグス）</p>
+          <div class="stores">
+            <a href="https://apps.apple.com/app/id6842958963"><img src="../../assets/app-store-badge.svg" width="109" height="40" alt="App Storeでダウンロード"></a>
+            <a href="https://play.google.com/store/apps/details?id=com.misoclub.tilehugs"><img src="../../assets/google-play-badge.png" width="270" height="80" alt="Google Playで手に入れよう"></a>
+          </div>
+          <p class="note">ストア公開準備中です。<a href="../../play/tile-hugs/trial/">先に3面遊んでみる</a></p>
+        </div>
+      </div>
+    </section>
   </main>
+  <footer id="support">
+    <div class="footer-main">
+      <div class="contact">
+        <h2>お問い合わせ <span lang="en">/ Support</span></h2>
+        <a class="mail" href="mailto:misoclubsupport@gmail.com?subject=Tile%20Hugs%20Support">misoclubsupport@gmail.com</a>
+        <p>端末の機種、OSとアプリのバージョン、お困りの内容をお知らせください。</p>
+        <p lang="en">Please include your device model, OS and app versions, and what happened.</p>
+      </div>
+      <div class="legal">
+        <a href="privacy.html">プライバシーポリシー</a>
+        <a href="account-deletion.html">アカウントとデータの削除</a>
+        <a href="tokushoho.html">特定商取引法に基づく表記</a>
+      </div>
+      <div class="legal" lang="en">
+        <a href="privacy-en.html">Privacy Policy</a>
+        <a href="account-deletion-en.html">Account and data deletion</a>
+      </div>
+    </div>
+    <div class="credits">
+      <a href="../../"><img src="img/misoclub.webp" width="500" height="167" alt="misoclub"></a>
+      <a href="../">アプリ一覧</a>
+      <span>© misoclub</span>
+    </div>
+  </footer>
+  <dialog id="viewer" aria-label="ゲーム画面の拡大表示">
+    <button type="button" aria-label="閉じる" class="close" autofocus>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+    <img src="img/01-board.webp" loading="lazy" alt="" width="648" height="1152">
+    <div class="viewer-nav">
+      <button type="button" aria-label="前の画像" class="prev"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <span aria-live="polite" aria-atomic="true"></span>
+      <button type="button" aria-label="次の画像" class="next"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+  </dialog>
 </body>
 </html>
