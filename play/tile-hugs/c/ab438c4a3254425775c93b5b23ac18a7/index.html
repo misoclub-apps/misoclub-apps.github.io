@@ -9,8 +9,8 @@
   <base href="/play/tile-hugs/">
   <title>Tile Hugs</title>
   <link rel="icon" href="art/logo.png">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="Build/game.loader.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="Build/game.loader.js?v=2"></script>
 </head>
 <body data-state="loading">
   <main>
@@ -53,7 +53,10 @@
     <p>同じ絵の牌を2枚選んで消しましょう。すべて消せたらクリアです。</p>
     <p>空いているマスを通って、直角に2回まで曲がれます。盤面の外側も通れます。</p>
     <p id="covers" hidden><strong>？</strong> の上下左右のどこかが空くと、隠れた絵が見えます。</p>
-    <p id="locks" hidden><strong>A</strong> のマスに線を通すと、同じ文字の箱が2つ開きます。</p>
+    <p id="locks" hidden><strong>A</strong> などの文字があるマスに線を通すと、同じ文字の箱が2つ開きます。</p>
+    <p id="crates" hidden>木箱は動かせません。木箱をよけて、絵のある牌をすべて消しましょう。</p>
+    <p id="doors" hidden>扉に線を通せるのは1回だけです。閉まったら別の道を探しましょう。</p>
+    <p id="mice" hidden>ネズミがいる穴は通れません。チーズに線を通すと、ネズミが別の穴に移ります。</p>
     <form method="dialog">
       <button type="button" id="sound" aria-pressed="true">効果音 オン</button>
       <button class="green">閉じる</button>
@@ -81,6 +84,6 @@
     <div id="list"></div>
     <form method="dialog"><button>閉じる</button></form>
   </dialog>
-  <script defer src="app.js" onerror="document.querySelector('#loading p').textContent='読み込めませんでした。再読み込みしてください。'; document.querySelector('#reload').hidden=false; document.querySelector('#reload').onclick=()=>location.reload()"></script>
+  <script defer src="app.js?v=2" onerror="document.querySelector('#loading p').textContent='読み込めませんでした。再読み込みしてください。'; document.querySelector('#reload').hidden=false; document.querySelector('#reload').onclick=()=>location.reload()"></script>
 </body>
 </html>

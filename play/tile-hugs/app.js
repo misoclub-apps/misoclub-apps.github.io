@@ -66,11 +66,12 @@ for (const button of document.querySelectorAll('.retry')) {
   };
 }
 
-function fail() {
+function fail(message) {
   clearTimeout(waiting);
   document.body.dataset.state = 'error';
   $('#restart').disabled = true;
-  $('#loading p').textContent = '盤面を開けませんでした。ブラウザと通信環境をご確認ください。';
+  $('#loading p').textContent = typeof message === 'string' ? message :
+    '盤面を開けませんでした。ブラウザと通信環境をご確認ください。';
   $('#loading').hidden = false;
   $('progress').hidden = true;
   $('#reload').hidden = false;
@@ -99,22 +100,37 @@ window.addEventListener('tilehugs', ({ detail: { state, remaining } }) => {
   $('#result').showModal();
 });
 
+function challengeKey() {
+  // Previously shared paths always take precedence over query parameters.
+  const legacy = /^\/play\/tile-hugs\/c\/([0-9a-f]{32})\/?$/.exec(location.pathname);
+  if (legacy) return legacy[1];
+  if (location.pathname !== '/play/tile-hugs/') return null;
+  const keys = new URLSearchParams(location.search).getAll('c');
+  return keys.length === 1 && /^[0-9a-f]{32}$/.test(keys[0]) ? keys[0] : null;
+}
+
 async function openChallenge() {
-  const match = /^\/play\/tile-hugs\/c\/([0-9a-f]{32})\/?$/.exec(location.pathname);
-  if (!match) return fail();
-  const response = await fetch('boards/' + match[1] + '.json');
+  const key = challengeKey();
+  const invalid = 'このリンクでは遊べません。送られてきたURLをもう一度確認してください。';
+  if (!key) return fail(invalid);
+  const response = await fetch('boards/' + key + '.json');
+  if (response.status === 404) return fail(invalid);
   if (!response.ok) return fail();
   const deal = await response.json();
   stage = deal.stage;
   $('#stage').textContent = stage;
   $('#covers').hidden = !deal.covers.length;
   $('#locks').hidden = !deal.locks.length;
+  const lanes = deal.passages || [];
+  $('#crates')?.toggleAttribute('hidden', !deal.tiles.includes(-2));
+  $('#doors')?.toggleAttribute('hidden', !lanes.some(lane => lane.kind === 0));
+  $('#mice')?.toggleAttribute('hidden', !lanes.some(lane => lane.kind !== 0));
   document.title = 'Tile Hugs｜' + stage + '面';
   $('#game').addEventListener('webglcontextlost', fail);
   player = await createUnityInstance($('#game'), {
-    dataUrl: 'Build/game.data',
-    frameworkUrl: 'Build/game.framework.js',
-    codeUrl: 'Build/game.wasm',
+    dataUrl: 'Build/game.data?v=2',
+    frameworkUrl: 'Build/game.framework.js?v=2',
+    codeUrl: 'Build/game.wasm?v=2',
     companyName: 'Misoclub',
     productName: 'Tile Hugs',
     productVersion: '1.0',
