@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#53270f">
+  <base href="/play/tile-hugs/">
+  <title>Tile Hugs</title>
+  <link rel="icon" href="art/logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="Build/game.loader.js"></script>
+</head>
+<body data-state="loading">
+  <main>
+    <header>
+      <img class="logo" src="art/logo.png" alt="Tile Hugs">
+      <div class="score">
+        <h1><b id="stage">…</b> 面</h1>
+        <p>残り <b id="pairs">–</b> 組</p>
+      </div>
+      <button id="help" aria-label="遊び方"><b>?</b><span>遊び方</span></button>
+    </header>
+
+    <section id="tray" aria-label="二角取りの盤面">
+      <canvas id="game" width="530" height="842" tabindex="-1" aria-label="同じ絵の牌を2枚選んでください"></canvas>
+      <div id="loading" role="status">
+        <img src="art/smile.png" alt="">
+        <p>盤面を準備中…</p>
+        <progress value="0" max="1"></progress>
+        <button id="reload" hidden>再読み込み</button>
+      </div>
+    </section>
+
+    <aside>
+      <img id="mascot" src="art/idle.png" alt="">
+      <p>同じ絵を2枚つなごう！<br>曲がれるのは2回まで。</p>
+    </aside>
+    <nav aria-label="プレイメニュー">
+      <button id="restart" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v6h6M4 9a8.5 8.5 0 1 1 0 6"/></svg>
+        やり直す
+      </button>
+      <button class="more green">もっと遊ぶ
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+    </nav>
+  </main>
+
+  <dialog id="rules" aria-labelledby="how">
+    <h2 id="how">遊び方</h2>
+    <p>同じ絵の牌を2枚選んで消しましょう。すべて消せたらクリアです。</p>
+    <p>空いているマスを通って、直角に2回まで曲がれます。盤面の外側も通れます。</p>
+    <p id="covers" hidden><strong>？</strong> の上下左右のどこかが空くと、隠れた絵が見えます。</p>
+    <p id="locks" hidden><strong>A</strong> のマスに線を通すと、同じ文字の箱が2つ開きます。</p>
+    <form method="dialog">
+      <button type="button" id="sound" aria-pressed="true">効果音 オン</button>
+      <button class="green">閉じる</button>
+    </form>
+  </dialog>
+
+  <dialog id="confirm" aria-labelledby="again">
+    <h2 id="again">最初からやり直す？</h2>
+    <form method="dialog"><button>続ける</button><button class="retry green">やり直す</button></form>
+  </dialog>
+
+  <dialog id="result" aria-labelledby="outcome">
+    <div id="bear" aria-hidden="true">
+      <img src="art/disappointed.png" alt="">
+      <img data-clap="2" alt=""><img data-clap="3" alt=""><img data-clap="4" alt="">
+    </div>
+    <h2 id="outcome"></h2>
+    <button class="retry">もう一度遊ぶ</button>
+    <button class="more green">もっと遊ぶ</button>
+  </dialog>
+
+  <dialog id="stores" aria-labelledby="more">
+    <img class="logo" src="art/logo.png" alt="Tile Hugs">
+    <h2 id="more">アプリでもっと遊ぶ</h2>
+    <div id="list"></div>
+    <form method="dialog"><button>閉じる</button></form>
+  </dialog>
+  <script defer src="app.js" onerror="document.querySelector('#loading p').textContent='読み込めませんでした。再読み込みしてください。'; document.querySelector('#reload').hidden=false; document.querySelector('#reload').onclick=()=>location.reload()"></script>
+</body>
+</html>
