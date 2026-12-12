@@ -8,6 +8,8 @@ const stores = [
 const $ = selector => document.querySelector(selector);
 let player;
 let stage;
+let trial;
+let round = 0;
 let waiting;
 let sound = true;
 let reaction;
@@ -96,6 +98,7 @@ window.addEventListener('tilehugs', ({ detail: { state, remaining } }) => {
   mascot.src = clear ? 'art/celebrate.png' : 'art/disappointed.png';
   $('#outcome').textContent = clear ? stage + '面クリア！' : '手詰まりです';
   $('#result .retry').textContent = clear ? 'もう一度遊ぶ' : '同じ面に再挑戦';
+  if (trial) trial.result(round, clear);
   $('#result').showModal();
 });
 
@@ -108,39 +111,61 @@ function challengeKey() {
   return keys.length === 1 && /^[0-9a-f]{32}$/.test(keys[0]) ? keys[0] : null;
 }
 
-async function openChallenge() {
-  const key = challengeKey();
+function advanceTrial(index) {
+  if (!trial || document.body.dataset.state !== 'clear' || !$('#result').open) return;
+  $('#result').close();
+  document.body.dataset.state = 'loading';
+  $('#restart').disabled = true;
+  $('#loading').hidden = false;
+  $('#loading p').textContent = '盤面を準備中…';
+  $('progress').hidden = true;
+  idle();
+  round = index;
+  openRound().catch(() => fail());
+}
+
+async function openRound() {
+  const key = trial ? trial.keys[round] : challengeKey();
   const invalid = 'このリンクでは遊べません。送られてきたURLをもう一度確認してください。';
   if (!key) return fail(invalid);
   const response = await fetch('boards/' + key + '.json');
   if (response.status === 404) return fail(invalid);
   if (!response.ok) return fail();
   const deal = await response.json();
-  stage = deal.stage;
+  stage = trial ? round + 1 : deal.stage;
   $('#stage').textContent = stage;
   if (typeof configureGuide === 'function') configureGuide(deal);
-  document.title = 'Tile Hugs｜' + stage + '面';
-  $('#game').addEventListener('webglcontextlost', fail);
-  player = await createUnityInstance($('#game'), {
-    dataUrl: 'Build/game.data?v=2',
-    frameworkUrl: 'Build/game.framework.js?v=2',
-    codeUrl: 'Build/game.wasm?v=2',
-    companyName: 'Misoclub',
-    productName: 'Tile Hugs',
-    productVersion: '1.0',
-    devicePixelRatio: Math.min(devicePixelRatio, 2),
-  }, value => { $('progress').value = value; });
+  if (trial) trial.prepare(round);
+  else document.title = 'Tile Hugs｜' + stage + '面';
+  if (!player) {
+    $('#game').addEventListener('webglcontextlost', fail);
+    player = await createUnityInstance($('#game'), {
+      dataUrl: 'Build/game.data?v=3',
+      frameworkUrl: 'Build/game.framework.js?v=2',
+      codeUrl: 'Build/game.wasm?v=3',
+      companyName: 'Misoclub',
+      productName: 'Tile Hugs',
+      productVersion: '1.0',
+      devicePixelRatio: Math.min(devicePixelRatio, 2),
+    }, value => { $('progress').value = value; });
+  }
   // The loader can finish before the browser presents the first frame.
   waiting = setTimeout(() => {
     $('#loading p').textContent = '表示に時間がかかっています。待っても開かない場合は再読み込みしてください。';
     $('#reload').hidden = false;
   }, 15000);
   await new Promise(requestAnimationFrame);
-  player.SendMessage('Challenge', 'Open', JSON.stringify(deal));
+  player.SendMessage('Challenge', trial ? 'OpenTrial' : 'Open', JSON.stringify(deal));
   if (!sound) player.SendMessage('Challenge', 'Sound', 0);
 }
 
-openChallenge().catch(error => {
+async function start() {
+  const entry = $('#trial-script');
+  if (entry) trial = createTrial(entry.dataset.keys.split(','), advanceTrial);
+  await openRound();
+}
+
+start().catch(error => {
   console.error(error);
   fail();
 });
