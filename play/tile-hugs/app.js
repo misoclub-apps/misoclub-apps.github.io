@@ -12,6 +12,11 @@ let waiting;
 let sound = true;
 let reaction;
 const mascot = $('#mascot');
+// A 140 ms blink can end before the first image request completes over the network.
+const blinkFrame = new Image();
+function prepareBlink() {
+  if (mascot.offsetWidth && !blinkFrame.src) blinkFrame.src = 'art/blink.png';
+}
 function idle() {
   clearTimeout(reaction);
   mascot.src = 'art/idle.png';
@@ -24,7 +29,8 @@ function react(pose, duration) {
 window.addEventListener('tilehugs-reaction', event => react('smile', event.detail));
 setInterval(() => {
   if (document.body.dataset.state === 'playing' && mascot.offsetWidth && mascot.src.endsWith('/idle.png')) {
-    react('blink', 140);
+    prepareBlink();
+    if (blinkFrame.complete && blinkFrame.naturalWidth) react('blink', 140);
   }
 }, 4500);
 for (const { name, url } of stores) {
@@ -77,6 +83,7 @@ window.addEventListener('tilehugs', ({ detail: { state, remaining } }) => {
     performance.mark('tile-hugs-ready');
     $('#loading').hidden = true;
     $('#restart').disabled = false;
+    prepareBlink();
     for (const frame of document.querySelectorAll('[data-clap]')) {
       frame.src = 'art/clap-' + frame.dataset.clap + '.png';
     }
