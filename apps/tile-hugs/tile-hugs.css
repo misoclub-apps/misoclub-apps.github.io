@@ -232,14 +232,21 @@ h1 img { filter: drop-shadow(0 5px 3px var(--color-shadow)); }
 [data-pair] {
   aspect-ratio: 192 / 223;
   border-radius: 12%;
-  background: var(--picture) center 36% / 83% 72% no-repeat,
-    url(../../play/tile-hugs/art/guide-base.png) center / 100% 100% no-repeat;
+  background: url(img/tile.webp) center / 100% 100% no-repeat;
   filter: drop-shadow(0 3px 2px var(--color-shadow));
   transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-in);
   position: relative;
 }
-[data-pair="berry"] { --picture: url(../../play/tile-hugs/art/guide-strawberry.png); }
-[data-pair="bread"] { --picture: url(../../play/tile-hugs/art/guide-croissant.png); }
+/* Match GameScreen.AddTileSymbol, leaving room for the tile's lower edge. */
+[data-pair]::before {
+  content: "";
+  position: absolute;
+  inset: 11% 12.5% 17%;
+  background: var(--picture) center / contain no-repeat;
+  pointer-events: none;
+}
+[data-pair="berry"] { --picture: url(img/strawberry.webp); }
+[data-pair="bread"] { --picture: url(img/croissant.webp); }
 [data-pair="coffee"] { --picture: url(img/coffee.webp); }
 [data-pair="donut"] { --picture: url(img/donut.webp); }
 [data-pair][aria-pressed="true"], [data-pair].match {

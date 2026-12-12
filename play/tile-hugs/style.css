@@ -219,8 +219,17 @@ form { gap: 8px; }
 .practice-row { display: flex; gap: 3%; justify-content: center; align-items: center; width: 100%; position: relative; }
 #rules [data-pair] {
   flex: 0 0 20%; min-height: 0; padding: 0; aspect-ratio: 1 / 1.16; border: 0; border-radius: 10%;
-  background: var(--fruit) center 37% / 82% 72% no-repeat, url(art/guide-base.png) center / 100% 100% no-repeat;
+  position: relative;
+  background: url(art/guide-base.png) center / 100% 100% no-repeat;
   box-shadow: 0 3px 2px #061d1866;
+}
+/* Match the aspect-preserving symbol bounds in GameScreen.AddTileSymbol. */
+#rules [data-pair]::before {
+  content: "";
+  position: absolute;
+  inset: 11% 12.5% 17%;
+  background: var(--fruit) center / contain no-repeat;
+  pointer-events: none;
 }
 [data-pair="strawberry"] { --fruit: url(art/guide-strawberry.png); }
 [data-pair="croissant"] { --fruit: url(art/guide-croissant.png); }
