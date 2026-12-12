@@ -55,7 +55,7 @@ function createTrial(keys, advance) {
       $('#trial-message').textContent = '遊んでくれてありがとう！ アプリ版では、扉やネズミが登場する3,000面以上のパズルに挑戦できます。';
       $('#trial-replay').onclick = () => advance(0);
     } else {
-      $('#trial-message').textContent = index === 0 ? '次は、少し広い盤面に挑戦！' : '最後は24組に挑戦！ 消す順番がカギだよ。';
+      $('#trial-message').textContent = index === 0 ? '次は、少し広い盤面に挑戦！' : '最後は26組に挑戦！ 消す順番がカギだよ。';
       $('#trial-next').onclick = () => advance(index + 1);
       $('#result .retry').textContent = 'この面をもう一度';
     }
