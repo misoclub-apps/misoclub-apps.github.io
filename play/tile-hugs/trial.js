@@ -6,7 +6,7 @@ function createTrial(keys, advance) {
   const rounds = [
     { title: '同じ絵を2枚タップ', tip: '線は縦と横につながるよ。<br>曲がれるのは2回まで！' },
     { title: '外側も使ってつなごう', tip: '間にほかの牌があっても、<br>外側を回れるよ。' },
-    { title: '木箱をよけてつなごう', tip: '木箱は残して大丈夫。<br>消す順番がカギだよ！' },
+    { title: 'どの2枚から消す？', tip: '同じ絵が4枚あったら、<br>残る2枚も見てみよう！' },
   ];
   if (keys.length !== rounds.length || !keys.every(key => /^[a-f0-9]{32}$/.test(key)))
     throw new Error('Invalid trial boards');
@@ -55,7 +55,7 @@ function createTrial(keys, advance) {
       $('#trial-message').textContent = '遊んでくれてありがとう！ アプリ版では、扉やネズミが登場する3,000面以上のパズルに挑戦できます。';
       $('#trial-replay').onclick = () => advance(0);
     } else {
-      $('#trial-message').textContent = index === 0 ? '次は、少し広い盤面に挑戦！' : '最後は木箱が登場！ 消す順番を考えてみよう。';
+      $('#trial-message').textContent = index === 0 ? '次は、少し広い盤面に挑戦！' : '最後は24組に挑戦！ 消す順番がカギだよ。';
       $('#trial-next').onclick = () => advance(index + 1);
       $('#result .retry').textContent = 'この面をもう一度';
     }
