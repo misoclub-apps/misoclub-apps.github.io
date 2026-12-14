@@ -132,6 +132,16 @@ body[data-state="clear"] #bear [data-clap="4"] { animation-name: clap-hold; }
 @keyframes clap { 0% { opacity: 1; } 25% { opacity: 0; } }
 @keyframes clap-hold { 0% { opacity: 0; } 50% { opacity: 1; } }
 dialog button, a { margin: 6px auto; width: 100%; }
+.report { background: linear-gradient(#ffe898, #f5ae37); }
+#result .report { font-size: 18px; }
+#share textarea {
+  width: 100%; padding: 10px; border: 1px solid #dab782; border-radius: 12px;
+  background: #fffaf0; color: var(--ink); font: 16px/1.4 system-ui, sans-serif;
+  overflow-wrap: anywhere; resize: none;
+}
+.destinations { display: flex; gap: 8px; }
+.destinations a { padding-inline: 4px; }
+#share [role="status"] { font-size: 14px; }
 #stores .logo { width: 156px; margin-bottom: 16px; }
 #list { padding-bottom: 12px; line-height: 2; color: var(--pine); }
 form { gap: 8px; }
@@ -163,6 +173,10 @@ form { gap: 8px; }
   }
   nav { flex-direction: row; width: 94%; gap: 10px; }
   nav button { min-height: 46px; font-size: 16px; padding: 6px; }
+  nav:has(.report:not([hidden])) { gap: 6px; }
+  nav:has(.report:not([hidden])) button {
+    font-size: clamp(13px, 3.85vw, 16px); padding-inline: 2px; gap: 2px; white-space: nowrap;
+  }
 }
 @media (max-width: 375px) {
   header .logo { width: 19vw; }

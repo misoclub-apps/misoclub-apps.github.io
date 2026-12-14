@@ -49,6 +49,43 @@ $('#sound').onclick = () => {
 $('#restart').onclick = () => $('#confirm').showModal();
 $('#reload').onclick = () => location.reload();
 $('#result').oncancel = event => event.preventDefault();
+function enableClearReport() {
+  // One immutable board per page. Retrying keeps the report until the page reloads.
+  const text = `Tile Hugsの${stage}面、クリアできたよ！\nあなたも同じ面に挑戦してみてね！`;
+  const url = 'https://misoclub.pro/play/tile-hugs/?c=' + challengeKey();
+  const message = text + '\n' + url;
+  for (const button of document.querySelectorAll('.report')) {
+    button.hidden = false;
+    button.onclick = async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({ text, url });
+          return;
+        } catch (error) {
+          if (error.name === 'AbortError') return;
+        }
+      }
+      $('#share textarea').value = message;
+      $('#share-line').href = 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(url) +
+        '&text=' + encodeURIComponent(text);
+      $('#share-x').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(message);
+      $('#share [role="status"]').textContent = '';
+      $('#share').showModal();
+    };
+  }
+}
+$('#copy-report').onclick = async () => {
+  const field = $('#share textarea');
+  const status = $('#share [role="status"]');
+  try {
+    await navigator.clipboard.writeText(field.value);
+    status.textContent = 'コピーしました！';
+  } catch {
+    field.focus();
+    field.select();
+    status.textContent = '上の文章を選択してコピーしてください。';
+  }
+};
 for (const button of document.querySelectorAll('.more')) {
   button.onclick = () => $('#stores').showModal();
 }
@@ -93,6 +130,7 @@ window.addEventListener('tilehugs', ({ detail: { state, remaining } }) => {
   $('#outcome').textContent = clear ? stage + '面クリア！' : '手詰まりです';
   $('#result .retry').textContent = clear ? 'もう一度遊ぶ' : '同じ面に再挑戦';
   if (trial) trial.result(round, clear);
+  else if (clear) enableClearReport();
   $('#result').showModal();
 });
 
