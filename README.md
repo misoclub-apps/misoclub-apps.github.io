@@ -216,3 +216,9 @@ python3 tools/gen-sitemap.py
 - [ ] ストアURL（App Store / Google Play）を差し替え（一覧カード内バッジ・各アプリの DLページ。現在は `href="#"`）
 - [x] 公開URL（`misoclub.pro`）が決まったので、各ページの `og:image` を**絶対URL**に変更し、`og:url` / `og:title` も設定。あわせて検索対象ページに `canonical`、ja/en ペアに `hreflang` を追加
 - [x] トップページ（`index.html`）にヒーロー＋アプリ一覧（`#apps`）を用意
+
+## 広告・QRコード用のストア直行URL
+
+`https://misoclub.pro/apps/<アプリ>/store/` を使用します。iPhone・iPadはApp Store、AndroidはGoogle Play、PCや未公開ストアの場合は同じアプリの紹介ページに進みます。JavaScriptが使えない場合は、ストアを手動で選べます。URLのクエリは同じサイト内の紹介ページにのみ引き継ぎます。
+
+各紹介ページのストアURLを変更したら `python3 tools/gen-store-links.py` で直行ページも更新してください。アプリの追加やストアの公開切り替えは `tools/gen-store-links.py` の一覧を更新し、`python3 tools/gen-store-links.py --check` で確認します。
