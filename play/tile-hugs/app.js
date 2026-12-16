@@ -160,6 +160,12 @@ async function openRound() {
   const key = trial ? trial.keys[round] : challengeKey();
   const invalid = 'このリンクでは遊べません。送られてきたURLをもう一度確認してください。';
   if (!key) return fail(invalid);
+  $('#reload').hidden = true;
+  // Cover all loading stages, including the first frame after Unity starts.
+  waiting = setTimeout(() => {
+    $('#loading p').textContent = '表示に時間がかかっています。待っても開かない場合は再読み込みしてください。';
+    $('#reload').hidden = false;
+  }, 15000);
   const response = await fetch('boards/' + key + '.json');
   if (response.status === 404) return fail(invalid);
   if (!response.ok) return fail();
@@ -172,20 +178,15 @@ async function openRound() {
   if (!player) {
     $('#game').addEventListener('webglcontextlost', fail);
     player = await createUnityInstance($('#game'), {
-      dataUrl: 'Build/game.data?v=4',
-      frameworkUrl: 'Build/game.framework.js?v=4',
-      codeUrl: 'Build/game.wasm?v=4',
+      dataUrl: 'Build/game.data?v=5',
+      frameworkUrl: 'Build/game.framework.js?v=5',
+      codeUrl: 'Build/game.wasm?v=5',
       companyName: 'Misoclub',
       productName: 'Tile Hugs',
       productVersion: '1.0',
       devicePixelRatio: Math.min(devicePixelRatio, 2),
     }, value => { $('progress').value = value; });
   }
-  // The loader can finish before the browser presents the first frame.
-  waiting = setTimeout(() => {
-    $('#loading p').textContent = '表示に時間がかかっています。待っても開かない場合は再読み込みしてください。';
-    $('#reload').hidden = false;
-  }, 15000);
   await new Promise(requestAnimationFrame);
   player.SendMessage('Challenge', trial ? 'OpenTrial' : 'Open', JSON.stringify(deal));
   syncHintPause();
