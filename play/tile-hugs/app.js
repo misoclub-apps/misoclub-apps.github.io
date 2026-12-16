@@ -178,9 +178,9 @@ async function openRound() {
   if (!player) {
     $('#game').addEventListener('webglcontextlost', fail);
     player = await createUnityInstance($('#game'), {
-      dataUrl: 'Build/game.data?v=6',
-      frameworkUrl: 'Build/game.framework.js?v=6',
-      codeUrl: 'Build/game.wasm?v=6',
+      dataUrl: 'Build/game.data?v=7',
+      frameworkUrl: 'Build/game.framework.js?v=7',
+      codeUrl: 'Build/game.wasm?v=7',
       companyName: 'Misoclub',
       productName: 'Tile Hugs',
       productVersion: '1.0',
