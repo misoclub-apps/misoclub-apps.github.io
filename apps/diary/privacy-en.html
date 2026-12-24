@@ -23,18 +23,18 @@
   <body>
     <main class="page">
       <h1>Privacy Policy</h1>
-      <p class="updated">App: Byosoku Diary / Effective: September 22, 2026 / Last updated: September 24, 2026</p>
+      <p class="updated">App: Byosoku Diary / Effective: September 22, 2026 / Last updated: December 24, 2026</p>
 
       <p>
         Byosoku Diary (the "App") is a diary app provided by misoclub ("we", "us"). We respect the privacy of everyone who uses the App, and this Privacy Policy (the "Policy") explains how we handle information.
       </p>
       <p>
-        <strong>The App has no feature for sharing diaries or photos with other users.</strong> What you write and the photos you attach are for you alone. We use the cloud (Google Firebase) only to keep a copy of your own data so that it survives a change of device and stays in sync across your devices.
+        <strong>The App has no feature for sharing diaries or photos with other users.</strong> What you write and the photos you attach are for you alone. We use the cloud (Google Firebase) to keep your data backed up and in sync, and to deliver optional features such as cloud AI when you choose them.
       </p>
 
-      <h2>1. Accounts (without signing in, everything stays on your device)</h2>
+      <h2>1. Accounts (sign-in is optional)</h2>
       <p>
-        <strong>The App does not create an account for you unless you sign in.</strong> While you use the App without signing in, your entries, photos and settings are <strong>stored only on your device and are never sent to our cloud</strong>, and we cannot identify you. In that case, deleting the App also deletes your diary, and it cannot be recovered.
+        <strong>The App does not create an account for you unless you sign in.</strong> Without signing in, your diary, photos and settings are backed up only on your device. If you choose optional cloud AI or other network features, the information required for those features is transmitted (see section 7). In that case, deleting the App also deletes your diary, and it cannot be recovered.
       </p>
       <p>
         If you want cloud backup, sync across devices, photo storage, subscription restore or support, you may optionally <strong>sign in with a Google or Apple account</strong>. Only then do we receive the email address and display name provided by that account and store them in our cloud database (Cloud Firestore) to identify your account, to support you and to restore your data. Signing in is optional; you can keep writing your diary without it.
@@ -53,7 +53,7 @@
 
       <h2>3. Information stored in the cloud</h2>
       <p>
-        <strong>The following applies only if you are signed in with a Google or Apple account.</strong> If you are not signed in, nothing is stored in our cloud. For backup and device migration, the following is stored in our cloud (Cloud Firestore and Firebase Storage) in an area <strong>only you can read and write</strong>. It is never made visible to other users.
+        <strong>The following applies only if you are signed in with a Google or Apple account.</strong> Without signing in, your diary backup is not stored in our cloud. Cloud AI usage records are described in section 7. For backup and device migration, the following is stored in our cloud (Cloud Firestore and Firebase Storage) in an area <strong>only you can read and write</strong>. It is never made visible to other users.
       </p>
       <ul>
         <li>Your diary entries: text, dates and times, and notebook information.</li>
@@ -104,11 +104,16 @@
         <li>Google AdMob (advertising / Google LLC)</li>
         <li>Sign in with Apple (account linking / Apple Inc.)</li>
         <li>Google Sign-In (account linking / Google LLC)</li>
+        <li>OpenAI API (optional AI text editing and daily recaps with your consent / OpenAI)</li>
         <li>Resend (sending support email / Resend, Inc.)</li>
       </ul>
       <p>
         Their handling of data is governed by their own privacy policies (Google: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a>, Apple: <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">https://www.apple.com/legal/privacy/</a>).
       </p>
+
+      <h3>Optional cloud AI features</h3>
+      <p>Speech recognition takes place on supported devices. Only when you select cloud AI editing or a daily recap and consent to sending data, our Firebase Cloud Functions send information to the OpenAI API. For editing, we send the selected text (the transcript for voice entry); for recaps, we send the selected day's entry text and posting times, along with instructions required for generation. Audio files, photos and sign-in email addresses are not sent to OpenAI. You can decline and continue recording and reading your diary normally.</p>
+      <p>To prevent excessive use and abuse, we keep usage records in our cloud, including a hashed installation identifier, an account identifier when signed in, dates and counts. These usage records do not contain diary text. We call the API with response storage disabled, but OpenAI may retain content for abuse monitoring and other purposes. See <a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noopener">OpenAI API data controls</a> for details of retention and handling.</p>
 
       <h2>8. Contacting us</h2>
       <p>
